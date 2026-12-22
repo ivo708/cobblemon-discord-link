@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "ivodiscord",
+	"version": "${version}",
+	"name": "ivoDiscord",
+	"description": "Links Minecraft accounts to Discord via OAuth2 and syncs Discord roles to LuckPerms groups.",
+	"authors": [
+		"Iván Rojo Merinero"
+	],
+	"license": "MIT",
+	"icon": "assets/ivodiscord/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.ivanrojo.ivodiscord.IvoDiscord"
+		],
+		"client": [
+			"com.ivanrojo.ivodiscord.IvoDiscordClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.9",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

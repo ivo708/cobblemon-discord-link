@@ -1,0 +1,26 @@
+# Gradle / build output
+.gradle/
+build/
+out/
+bin/
+run/
+libs/
+
+# IDEs
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.launch
+.vscode/
+
+# Logs and crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# Runtime config may hold secrets (tokens, DB passwords)
+config/
+config.json
+*.env
