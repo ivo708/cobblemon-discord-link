@@ -36,6 +36,6 @@ public final class Command {
                 .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DiscordOAuth.AUTHORIZE_URL)));
         player.sendMessage(Text.literal("\nPara enlazar Discord haz click ").formatted(Formatting.BLUE)
                 .append(link).append("\n"), false);
-        ServerPlayNetworking.send(player, new ClientExecPayload());
+        ServerPlayNetworking.send(player, ClientExecPayload.INSTANCE);
     }
 }

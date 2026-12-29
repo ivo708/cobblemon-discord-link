@@ -70,7 +70,7 @@ public class IvoDiscord implements ModInitializer {
         ClientResponsePayload.register();
 
         ServerPlayNetworking.registerGlobalReceiver(ClientResponsePayload.ID,
-                (payload, context) -> onAuthorizationCode(context.player(), payload.code));
+                (payload, context) -> onAuthorizationCode(context.player(), payload.code()));
 
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
             startDiscordBot();
@@ -166,13 +166,13 @@ public class IvoDiscord implements ModInitializer {
         }
 
         String defaultGroup = config.get("DEFAULT_GROUP").getAsString();
-        List<UserData> links = findLinks(playerName, playerUuid);
+        List<DiscordLink> links = findLinks(playerName, playerUuid);
         if (links.isEmpty()) {
             setTrackGroup(luckPerms, lpUser, defaultGroup);
             return;
         }
 
-        guild.retrieveMemberById(links.get(0).getDiscId()).queue(
+        guild.retrieveMemberById(links.get(0).discordId()).queue(
                 member -> setTrackGroup(luckPerms, lpUser,
                         isSubscriber(member) ? config.get("SUB_GROUP").getAsString() : defaultGroup),
                 error -> LOGGER.info("Discord member for {} not found in guild {}", playerName, guild.getName()));
@@ -215,26 +215,22 @@ public class IvoDiscord implements ModInitializer {
                 config.get("USER").getAsString(), config.get("PASSWORD").getAsString());
     }
 
-    public List<UserData> findLinks(String playerName, String playerUuid) {
-        List<UserData> users = new ArrayList<>();
-        String sql = "SELECT * FROM usuarios WHERE mcuser = ? OR mcuuid = ?";
+    public List<DiscordLink> findLinks(String playerName, String playerUuid) {
+        List<DiscordLink> links = new ArrayList<>();
+        String sql = "SELECT mcuser, mcuuid, discuser, discid FROM usuarios WHERE mcuser = ? OR mcuuid = ?";
         try (Connection conn = openDatabase(); PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, playerName);
             stmt.setString(2, playerUuid);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    UserData data = new UserData();
-                    data.setMcuser(rs.getString("mcuser"));
-                    data.setMcuuid(rs.getString("mcuuid"));
-                    data.setDiscuser(rs.getString("discuser"));
-                    data.setDiscId(rs.getString("discid"));
-                    users.add(data);
+                    links.add(new DiscordLink(rs.getString("mcuser"), rs.getString("mcuuid"),
+                            rs.getString("discuser"), rs.getString("discid")));
                 }
             }
         } catch (SQLException e) {
             LOGGER.error("Database query failed for {}", playerName, e);
         }
-        return users;
+        return links;
     }
 
     // ---------------------------------------------------------------- config
