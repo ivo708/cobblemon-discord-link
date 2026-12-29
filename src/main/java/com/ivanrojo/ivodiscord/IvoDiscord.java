@@ -105,10 +105,7 @@ public class IvoDiscord implements ModInitializer {
         CompletableFuture
                 .supplyAsync(() -> {
                     try {
-                        return DiscordOAuth.fetchUser(code,
-                                config.get("CLIENT_ID").getAsString(),
-                                config.get("CLIENT_SECRET").getAsString(),
-                                config.get("REDIRECT_URI").getAsString());
+                        return DiscordOAuth.fetchUser(code, config.get("CLIENT_SECRET").getAsString());
                     } catch (IOException | InterruptedException e) {
                         throw new RuntimeException(e);
                     }
@@ -289,10 +286,7 @@ public class IvoDiscord implements ModInitializer {
         obj.addProperty("PASSWORD", "");
         obj.addProperty("BOT_TOKEN", "");
         obj.addProperty("GUILD_ID", "");
-        obj.addProperty("CLIENT_ID", "");
         obj.addProperty("CLIENT_SECRET", "");
-        obj.addProperty("REDIRECT_URI", "http://localhost:" + OAuthServer.PORT + "/callback");
-        obj.addProperty("OAUTH_URL", "");
         JsonArray subRoles = new JsonArray();
         subRoles.add("sub tier 1");
         subRoles.add("sub tier 2");

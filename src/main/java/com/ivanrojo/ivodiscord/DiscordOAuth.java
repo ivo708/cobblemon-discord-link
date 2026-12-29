@@ -17,20 +17,26 @@ import java.util.stream.Collectors;
 public final class DiscordOAuth {
     private static final String TOKEN_URL = "https://discord.com/api/oauth2/token";
     private static final String ME_URL = "https://discord.com/api/users/@me";
+    public static final String CLIENT_ID = "1355938934575730829";
+    public static final String REDIRECT_URI = "http://localhost:" + OAuthServer.PORT + "/callback";
+    /** Link shown to players; only the {@code identify} scope is requested. */
+    public static final String AUTHORIZE_URL = "https://discord.com/oauth2/authorize?response_type=code&scope=identify"
+            + "&client_id=" + CLIENT_ID
+            + "&redirect_uri=" + URLEncoder.encode(REDIRECT_URI, StandardCharsets.UTF_8);
     private static final HttpClient HTTP = HttpClient.newHttpClient();
     private static final Gson GSON = new Gson();
 
     private DiscordOAuth() {}
 
     /** Exchanges an authorization code for the Discord user object ({@code id}, {@code username}, ...). */
-    public static JsonObject fetchUser(String code, String clientId, String clientSecret, String redirectUri)
+    public static JsonObject fetchUser(String code, String clientSecret)
             throws IOException, InterruptedException {
         String form = Map.of(
-                        "client_id", clientId,
+                        "client_id", CLIENT_ID,
                         "client_secret", clientSecret,
                         "grant_type", "authorization_code",
                         "code", code,
-                        "redirect_uri", redirectUri)
+                        "redirect_uri", REDIRECT_URI)
                 .entrySet().stream()
                 .map(e -> e.getKey() + "=" + URLEncoder.encode(e.getValue(), StandardCharsets.UTF_8))
                 .collect(Collectors.joining("&"));

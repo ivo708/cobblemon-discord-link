@@ -47,9 +47,7 @@ Java 21 · Fabric API · Minecraft networking (custom payloads, client/server sp
 | --- | --- |
 | `URL`, `USER`, `PASSWORD` | JDBC connection to the MySQL database |
 | `BOT_TOKEN`, `GUILD_ID` | Discord bot token and the guild to read roles from |
-| `CLIENT_ID`, `CLIENT_SECRET` | Discord OAuth2 application credentials |
-| `REDIRECT_URI` | Must match the app's redirect, default `http://localhost:7080/callback` |
-| `OAUTH_URL` | Authorization URL shown to players (`identify` scope) |
+| `CLIENT_SECRET` | Discord OAuth2 client secret (server-side only; the client ID and `http://localhost:7080/callback` redirect are fixed in `DiscordOAuth`) |
 | `SUB_ROLES` | Discord role names that grant the subscriber group |
 | `SUB_GROUP`, `DEFAULT_GROUP` | LuckPerms groups (must belong to the same track) |
 

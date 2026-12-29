@@ -33,7 +33,7 @@ public final class Command {
     /** Sends the Discord authorization link and tells the client to start listening for the redirect. */
     private static void startLink(ServerPlayerEntity player) {
         Text link = Text.literal("aquí").setStyle(Style.EMPTY.withColor(Formatting.AQUA)
-                .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, IvoDiscord.config.get("OAUTH_URL").getAsString())));
+                .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DiscordOAuth.AUTHORIZE_URL)));
         player.sendMessage(Text.literal("\nPara enlazar Discord haz click ").formatted(Formatting.BLUE)
                 .append(link).append("\n"), false);
         ServerPlayNetworking.send(player, new ClientExecPayload());
