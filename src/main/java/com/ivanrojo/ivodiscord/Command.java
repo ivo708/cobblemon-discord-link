@@ -21,7 +21,6 @@ public final class Command {
                             return 1;
                         })
                         .then(CommandManager.literal("reload")
-                                .requires(source -> source.hasPermissionLevel(2))
                                 .executes(context -> {
                                     IvoDiscord.loadIgnoredList();
                                     IvoDiscord.loadConfig();
